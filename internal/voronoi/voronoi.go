@@ -151,7 +151,7 @@ func (d *Diagram) Clip(box geom.Box) (*Diagram, error) {
 	if box.Width() <= 0 || box.Height() <= 0 {
 		return nil, fmt.Errorf("the clip box %s is empty", box)
 	}
-	out := &Diagram{Clipped: true}
+	out := &Diagram{mesh: d.mesh, Clipped: true}
 	for _, cell := range d.Cells {
 		if !cell.Bounded {
 			continue
